@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sarkarisuchna.github.io/sitemap.xml
