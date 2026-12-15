@@ -19,7 +19,8 @@ Setup:
 5. Open the Articles collection and create a new article.
 
 For every article:
-- Enter a clear title and a URL slug using English lowercase letters, numbers and hyphens.
+- Enter a clear title and a URL slug using English lowercase letters, numbers and hyphens. The slug becomes the article URL (for example, `example-update`).
+- The CMS creates a Jekyll-compatible dated filename automatically; do not rename the file manually.
 - Choose the actual publication date and category.
 - Add a short summary.
 - Add the official government department notice/page URL. Do not publish an unverified claim.
