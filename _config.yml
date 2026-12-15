@@ -6,6 +6,10 @@ markdown: kramdown
 permalink: /:slug/
 timezone: Asia/Kolkata
 future: false
+exclude:
+  - ADMIN-GUIDE.md
+  - README.txt
+  - article-template.html
 defaults:
   - scope:
       path: ""
