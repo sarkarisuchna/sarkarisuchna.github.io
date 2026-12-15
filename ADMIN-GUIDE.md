@@ -34,4 +34,4 @@ Security:
 Pages CMS access is controlled by GitHub authorization. Never put a password, GitHub token, or secret key in website HTML or JavaScript. Only grant repository access to trusted editors.
 
 Contact page:
-The existing contact page still contains a placeholder email. Replace it with a real public contact email before launch. Do not publish a guessed address.
+The public contact email is sarkarisuchna309@gmail.com. Keep it current and monitor incoming messages.
