@@ -13,5 +13,3 @@ defaults:
     values:
       layout: post
       lang: hi
-plugins:
-  - jekyll-sitemap
