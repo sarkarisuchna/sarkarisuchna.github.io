@@ -10,7 +10,7 @@ content:
     type: collection
     path: _posts
     format: yaml-frontmatter
-    filename: "{year}-{month}-{day}-{title}.md"
+    filename: "{date}-{title}.md"
     view:
       fields: [title, category, date, published]
       primary: title
@@ -70,9 +70,6 @@ content:
         label: Article content
         type: rich-text
         required: true
-        options:
-          format: markdown
-          media: uploads
 
       - name: category
         label: Category
