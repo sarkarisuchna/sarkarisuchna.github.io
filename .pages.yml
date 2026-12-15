@@ -10,7 +10,7 @@ content:
     type: collection
     path: _posts
     format: yaml-frontmatter
-    filename: "{fields.slug}.md"
+    filename: "{year}-{month}-{day}-{fields.slug}.md"
     view:
       fields: [title, category, date, published]
       primary: title
