@@ -9,6 +9,7 @@ https://github.com/sarkarisuchna/sarkarisuchna.github.io
 CURRENT PROJECT STATUS
 - The article-management setup is being reviewed on branch: test/connector-write-access
 - The changes are not yet merged into main and are not confirmed live.
+- GitHub Actions runs a Jekyll build check; internal project guides and the starter article template are excluded from public output.
 - Pull request #1: https://github.com/sarkarisuchna/sarkarisuchna.github.io/pull/1
 - Do not merge the pull request or switch the live Pages source to the test branch without the site owner's approval.
 
