@@ -1,0 +1,43 @@
+name: Jekyll build check
+
+on:
+  push:
+    branches:
+      - main
+      - test/connector-write-access
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jekyll-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build site with GitHub Pages Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify public output and exclude internal files
+        run: |
+          test -f ./_site/index.html
+          test -f ./_site/contact.html
+          test -f ./_site/sitemap.xml
+          test ! -e ./_site/ADMIN-GUIDE/index.html
+          test ! -e ./_site/README.txt
+          test ! -e ./_site/article-template.html
+      - name: Upload built site for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-site
+          path: ./_site

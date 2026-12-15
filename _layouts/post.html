@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'hi' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.seo_title | default: page.title | escape }} | Sarkari Suchna</title>
+<meta name="description" content="{{ page.seo_description | default: page.summary | strip_html | escape }}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.seo_title | default: page.title | escape }}">
+<meta property="og:description" content="{{ page.seo_description | default: page.summary | strip_html | escape }}">
+<meta property="og:type" content="article">
+{% if page.featured_image %}<meta property="og:image" content="{{ page.featured_image | absolute_url }}">{% endif %}
+<style>
+:root{--navy:#102a43;--blue:#155eef;--ink:#182230;--muted:#667085;--bg:#f4f7fb;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.8}
+a{color:var(--blue)}header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:900px;margin:auto;padding:18px 16px}.brand{font-weight:800;color:var(--navy);text-decoration:none;font-size:21px}
+main{background:#fff;margin:28px auto;padding:clamp(20px,5vw,42px);border:1px solid var(--line);border-radius:16px;max-width:900px}
+h1{line-height:1.35;color:var(--navy);font-size:clamp(26px,5vw,38px)}h2,h3{color:var(--navy);line-height:1.45}.meta{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}.summary{font-size:18px;color:#475467}.content img{max-width:100%;height:auto;border-radius:12px}.source{background:#f4f7fb;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:26px}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="{{ '/' | relative_url }}">← Sarkari Suchna</a></div></header>
+<main>
+<article>
+<h1>{{ page.title | escape }}</h1>
+<div class="meta">{{ page.date | date: "%d-%m-%Y" }} · {{ page.category | escape }}</div>
+{% if page.summary %}<p class="summary">{{ page.summary | escape }}</p>{% endif %}
+{% if page.featured_image %}<p><img src="{{ page.featured_image | relative_url }}" alt="{{ page.title | escape }}"></p>{% endif %}
+<div class="content">{{ content }}</div>
+{% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत:</strong> <a href="{{ page.official_source | escape }}" rel="nofollow noopener" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें</a></div>{% endif %}
+</article>
+</main>
+<footer>महत्वपूर्ण जानकारी के लिए संबंधित विभाग की आधिकारिक सूचना अवश्य जाँचें। Sarkari Suchna सरकारी वेबसाइट नहीं है।</footer>
+</body>
+</html>

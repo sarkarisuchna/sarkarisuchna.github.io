@@ -1,0 +1,19 @@
+title: Sarkari Suchna
+description: सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, योजनाओं और शिक्षा से जुड़ी जानकारी।
+url: https://sarkarisuchna.github.io
+baseurl: ""
+markdown: kramdown
+permalink: /:slug/
+timezone: Asia/Kolkata
+future: false
+exclude:
+  - ADMIN-GUIDE.md
+  - README.txt
+  - article-template.html
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: hi

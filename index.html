@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="hi">
 <head>
@@ -32,7 +34,7 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <div class="top"><div class="wrap">विश्वसनीय जानकारी • आसान भाषा • Sarkari Suchna</div></div>
 <header><div class="wrap head">
 <a class="brand" href="./"><div class="logo">सू</div><div><h1>Sarkari Suchna</h1><small>सरकारी जानकारी, एक ही जगह</small></div></a>
-<nav><a class="active" href="./">होम</a><a href="#categories">कैटेगरी</a><a href="#latest">लेटेस्ट अपडेट</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<nav><a class="active" href="./">होम</a><a href="#categories">कैटेगरी</a><a href="#latest">लेटेस्ट अपडेट</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#share" onclick="openShare()">शेयर करें</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -52,10 +54,15 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <div class="notice">⚠️ <b>महत्वपूर्ण:</b> Sarkari Suchna एक सूचना पोर्टल है, सरकारी वेबसाइट नहीं। अंतिम और प्रमाणिक जानकारी के लिए संबंधित आधिकारिक नोटिस देखें।</div>
 <section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">नए लेख जल्द जोड़े जाएँगे</p></div>
 <div class="grid" id="articles">
-<article class="article" data-category="सरकारी नौकरी"><div class="meta"><span class="pill">सरकारी नौकरी</span><span>उदाहरण लेख</span></div><h3>सरकारी भर्ती की जानकारी कैसे जाँचें?</h3><p>भर्ती का नोटिफिकेशन, योग्यता, आवेदन तिथि और फीस जाँचने की आसान चेकलिस्ट।</p><a class="more" href="article-template.html">लेख पढ़ें →</a></article>
-<article class="article" data-category="रिजल्ट"><div class="meta"><span class="pill">रिजल्ट</span><span>उदाहरण लेख</span></div><h3>अपना परीक्षा परिणाम सुरक्षित तरीके से कैसे देखें?</h3><p>रिजल्ट देखते समय आधिकारिक वेबसाइट और रोल नंबर से जुड़ी जरूरी बातें।</p><a class="more" href="article-template.html">लेख पढ़ें →</a></article>
-<article class="article" data-category="सरकारी योजना"><div class="meta"><span class="pill">सरकारी योजना</span><span>उदाहरण लेख</span></div><h3>सरकारी योजना की पात्रता और आवेदन प्रक्रिया कैसे जाँचें?</h3><p>योजना का लाभ लेने से पहले पात्रता, दस्तावेज और आधिकारिक पोर्टल की जाँच करें।</p><a class="more" href="article-template.html">लेख पढ़ें →</a></article>
-</div><div class="empty" id="empty">कोई लेख नहीं मिला। दूसरा शब्द खोजें।</div></section>
+{% for post in site.posts %}
+<article class="article" data-category="{{ post.category | escape }}">
+<div class="meta"><span class="pill">{{ post.category | escape }}</span><span>{{ post.date | date: "%d-%m-%Y" }}</span></div>
+<h3>{{ post.title | escape }}</h3>
+<p>{{ post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 150 | escape }}</p>
+<a class="more" href="{{ post.url | relative_url }}">लेख पढ़ें →</a>
+</article>
+{% endfor %}
+</div><div class="empty" id="empty" {% if site.posts.size == 0 %}style="display:block"{% endif %}>{% if site.posts.size == 0 %}अभी कोई सत्यापित लेख प्रकाशित नहीं है।{% else %}कोई लेख नहीं मिला। दूसरा शब्द खोजें।{% endif %}</div></section>
 <section class="section"><div class="section-head"><h2>हमारा उद्देश्य</h2></div><p style="color:#596579;margin-top:0">Sarkari Suchna का उद्देश्य सरकारी भर्तियों, परीक्षाओं, योजनाओं और शिक्षा से जुड़ी सार्वजनिक सूचनाओं को सरल हिंदी में पाठकों तक पहुँचाना है। हर अपडेट के साथ आधिकारिक स्रोत देना हमारी प्राथमिकता होगी।</p></section>
 </main>
 <footer><div class="wrap"><div class="foot"><div><b style="font-size:20px">Sarkari Suchna</b><p>सरकारी नौकरी, रिजल्ट, योजनाओं और शिक्षा से जुड़ी जानकारी का स्वतंत्र सूचना पोर्टल।</p></div><div><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="copyright">© <span id="year"></span> Sarkari Suchna. All rights reserved.</div></div></footer>

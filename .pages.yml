@@ -1,0 +1,77 @@
+media:
+  - name: uploads
+    label: Article images
+    input: assets/uploads
+    output: /assets/uploads
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{fields.slug}.md"
+    view:
+      fields: [title, category, date, published]
+      primary: title
+      sort: [date, title]
+      search: [title, category, summary]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: slug
+        label: URL slug (English lowercase letters, numbers and hyphens)
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - सरकारी नौकरी
+            - रिजल्ट
+            - एडमिट कार्ड
+            - सरकारी योजना
+            - एडमिशन
+            - बिहार अपडेट
+            - अन्य
+      - name: summary
+        label: Short summary
+        type: text
+      - name: seo_title
+        label: SEO title
+        type: string
+      - name: seo_description
+        label: SEO description
+        type: text
+      - name: official_source
+        label: Official source URL
+        type: string
+        required: true
+      - name: featured_image
+        label: Featured image
+        type: image
+        options:
+          media: uploads
+      - name: published
+        label: Publish this article
+        type: boolean
+        default: false
+      - name: body
+        label: Article content
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: uploads
