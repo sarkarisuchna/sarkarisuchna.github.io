@@ -10,7 +10,7 @@ content:
     type: collection
     path: _posts
     format: yaml-frontmatter
-    filename: "{date}-{title}.md"
+    filename: "{fields.slug}.md"
     view:
       fields: [title, category, date, published]
       primary: title
@@ -25,16 +25,18 @@ content:
         type: string
         required: true
       - name: date
-        label: Publish date
+        label: Publication date
         type: date
         required: true
       - name: slug
-        label: URL slug (English letters, numbers and hyphens)
+        label: URL slug (English lowercase letters, numbers and hyphens)
         type: string
         required: true
-        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: category
         label: Category
         type: select
+        required: true
         options:
           values:
             - सरकारी नौकरी
@@ -70,38 +72,6 @@ content:
         label: Article content
         type: rich-text
         required: true
-
-      - name: category
-        label: Category
-        type: select
-        options:
-          values:
-            - सरकारी नौकरी
-            - रिजल्ट
-            - एडमिट कार्ड
-            - सरकारी योजना
-            - एडमिशन
-            - बिहार अपडेट
-            - अन्य
-      - name: summary
-        label: Short summary
-        type: text
-      - name: official_source
-        label: Official source URL
-        type: string
-        required: true
-      - name: featured_image
-        label: Featured image
-        type: image
-        options:
-          media: uploads
-      - name: published
-        label: Publish this article
-        type: boolean
-        default: false
-      - name: body
-        label: Article content
-        type: rich-text
-        required: true
         options:
           format: markdown
+          media: uploads
