@@ -28,6 +28,14 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Verify public output and exclude internal files
+        run: |
+          test -f ./_site/index.html
+          test -f ./_site/contact.html
+          test -f ./_site/sitemap.xml
+          test ! -e ./_site/ADMIN-GUIDE/index.html
+          test ! -e ./_site/README.txt
+          test ! -e ./_site/article-template.html
       - name: Upload built site for inspection
         uses: actions/upload-artifact@v4
         with:
