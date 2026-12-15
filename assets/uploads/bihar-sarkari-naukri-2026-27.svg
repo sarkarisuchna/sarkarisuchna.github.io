@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1f3a"/><stop offset="1" stop-color="#155eef"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffd84d"/><stop offset="1" stop-color="#ffad1f"/></linearGradient></defs>
+<rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+<circle cx="1070" cy="100" r="190" fill="#ffffff" opacity=".06"/><circle cx="90" cy="590" r="220" fill="#ffffff" opacity=".05"/>
+<path d="M0 0H1200V22H0Z" fill="#ff9933"/><path d="M0 608H1200V630H0Z" fill="#138808"/>
+<text x="600" y="90" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="42" font-weight="700" fill="#dce9ff">SARKARI SUCHNA • BIHAR JOB UPDATE</text>
+<text x="600" y="170" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="76" font-weight="900" fill="#fff">बिहार सरकारी नौकरी</text>
+<rect x="390" y="190" width="420" height="62" rx="18" fill="url(#gold)"/><text x="600" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="900" fill="#102a43">2026–27</text>
+<rect x="55" y="290" width="525" height="205" rx="22" fill="#fff"/><rect x="620" y="290" width="525" height="205" rx="22" fill="#fff"/>
+<rect x="55" y="290" width="525" height="58" rx="22" fill="#102a43"/><rect x="620" y="290" width="525" height="58" rx="22" fill="#102a43"/>
+<text x="317" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#fff">BPSC AEDO</text>
+<text x="882" y="330" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="31" font-weight="800" fill="#fff">BPSC कृषि विभाग</text>
+<text x="317" y="415" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="65" font-weight="900" fill="#c62828">935 पद</text>
+<text x="882" y="415" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="65" font-weight="900" fill="#c62828">147 पद</text>
+<text x="317" y="465" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="25" font-weight="700" fill="#102a43">अंतिम तिथि: 31 दिसंबर 2026</text>
+<text x="882" y="465" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="25" font-weight="700" fill="#102a43">अंतिम तिथि: 12 जनवरी 2027</text>
+<text x="600" y="555" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="28" font-weight="700" fill="#fff">योग्यता • आयु सीमा • चयन प्रक्रिया • आवेदन लिंक</text>
+<text x="600" y="595" text-anchor="middle" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="20" fill="#ffd84d">आवेदन से पहले आधिकारिक नोटिफिकेशन जरूर पढ़ें</text>
+</svg>
