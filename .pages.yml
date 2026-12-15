@@ -1,0 +1,60 @@
+media:
+  - name: uploads
+    label: Article images
+    input: assets/uploads
+    output: /assets/uploads
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary-title}.md"
+    view:
+      fields: [title, category, date, published]
+      primary: title
+      sort: [date, title]
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - सरकारी नौकरी
+            - रिजल्ट
+            - एडमिट कार्ड
+            - सरकारी योजना
+            - एडमिशन
+            - बिहार अपडेट
+            - अन्य
+      - name: summary
+        label: Short summary
+        type: text
+      - name: official_source
+        label: Official source URL
+        type: string
+        required: true
+      - name: featured_image
+        label: Featured image
+        type: image
+        options:
+          media: uploads
+      - name: published
+        label: Publish this article
+        type: boolean
+        default: false
+      - name: body
+        label: Article content
+        type: rich-text
+        required: true
+        options:
+          format: markdown
