@@ -29,7 +29,7 @@ a{color:var(--blue);overflow-wrap:anywhere}
 .shell{max-width:1180px;margin:24px auto 34px;padding:0 20px}
 .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 14px}
 .breadcrumb a{text-decoration:none;font-weight:700}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.layout{display:block;width:100%;max-width:1080px;margin:0 auto}
 .page{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.6vw,42px);box-shadow:0 12px 34px rgba(16,42,67,.055)}
 article{min-width:0;max-width:100%}
 .kicker{display:inline-flex;align-items:center;gap:7px;color:var(--blue2);background:var(--pale);border:1px solid #dce7ff;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:800;margin-bottom:13px}
@@ -55,16 +55,15 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 .content a{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .content a:hover{color:var(--blue2)}
 .content img{display:block;width:auto;max-width:100%!important;height:auto!important;margin:20px auto;border-radius:13px}
-.content table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:18px 0 24px;font-size:14px;border:1px solid var(--line);border-radius:12px}
-.content th,.content td{padding:11px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:105px}
-.content th{background:#edf3fc;color:var(--navy);font-weight:800;white-space:nowrap}
-.content tr:last-child td{border-bottom:0}.content th:last-child,.content td:last-child{border-right:0}
-.content tr:nth-child(even) td{background:#fafcff}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:18px 0 24px;border:1px solid var(--line);border-radius:12px}.content table{display:table;width:100%;max-width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0;font-size:14px;border:0;border-radius:0}
+.content th,.content td{padding:11px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:normal}
+.content th{background:#eaf1fc;color:var(--navy);font-weight:800;white-space:normal}
+.content tbody tr:nth-child(even) td{background:#f1f6ff}.content tbody tr:hover td{background:#e6efff}.content tr:last-child td{border-bottom:0}.content th:last-child,.content td:last-child{border-right:0}
 .content ul,.content ol{padding-left:1.45em}
 .content li{padding-left:3px;margin:8px 0}
 .content blockquote{margin:18px 0;padding:14px 17px;border-left:4px solid var(--blue);background:#f3f7ff;border-radius:0 12px 12px 0}
 .content pre{max-width:100%;overflow-x:auto;padding:14px;background:#f6f8fb;border-radius:10px}
-.sidebar{position:sticky;top:82px;display:grid;gap:14px}
+.sidebar{display:none}
 .side-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 8px 24px #102a4308}
 .side-card h3{font-size:15px;color:var(--navy);margin:0 0 12px}
 .toc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -76,7 +75,7 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 .source a{display:inline-block;margin-top:6px;font-weight:800}
 .footer{max-width:1180px;margin:auto;padding:0 20px 30px;color:var(--muted);font-size:12px;text-align:center}
 .backtop{position:fixed;right:18px;bottom:18px;z-index:8;width:42px;height:42px;border:0;border-radius:50%;background:var(--navy);color:white;font-size:20px;box-shadow:0 6px 18px #102a4333;cursor:pointer}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;grid-template-columns:1fr}.side-card.toc-card{display:none}.shell{max-width:760px}}
+@media(max-width:900px){.shell{max-width:1000px}.layout{display:block}.sidebar{display:none}}
 @media(max-width:600px){
  body{line-height:1.72}
  .header-inner{padding:10px 14px}.brand{font-size:17px}.brand-mark{width:33px;height:33px}
@@ -91,7 +90,7 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
  .action-link{font-size:12px;padding:9px 7px;min-height:44px;text-align:center}
  .featured-wrap{margin:16px 0 21px;border-radius:10px}
  .content{font-size:15px}.content h2{font-size:21px;margin-top:1.55em}.content h3{font-size:18px}
- .content table{font-size:12px}.content th,.content td{padding:9px 10px;min-width:105px}
+ .content table{font-size:12px}.content th,.content td{padding:8px 7px;min-width:0;font-size:12px}
  .side-card{border-radius:0;border-left:0;border-right:0}
  .footer{padding:0 15px 24px}
 }
@@ -132,19 +131,15 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 <div class="content" id="articleContent">{{ content }}</div>
 {% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत</strong><br><a href="{{ page.official_source | escape }}" rel="nofollow noopener noreferrer" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें ↗</a></div>{% endif %}
 </article></main>
-<aside class="sidebar">
-<div class="side-card toc-card"><h3>इस लेख में</h3><ul class="toc-list" id="toc"></ul></div>
-<div class="side-card"><h3>महत्वपूर्ण सूचना</h3><p class="side-note">आवेदन करने से पहले संबंधित विभाग की आधिकारिक अधिसूचना ध्यान से पढ़ें। पात्रता, तारीख और शुल्क में बदलाव संभव है।</p></div>
-<div class="side-card"><h3>लेख शेयर करें</h3><p class="side-note">यह जानकारी उपयोगी लगी हो तो अपने दोस्तों और अभ्यर्थियों के साथ साझा करें।</p><div style="margin-top:10px"><button class="small-btn" type="button" onclick="shareArticle()">अभी शेयर करें ↗</button></div></div>
-</aside>
+<aside class="sidebar"><div class="side-card"><h3>महत्वपूर्ण सूचना</h3><p class="side-note">आवेदन करने से पहले संबंधित विभाग की आधिकारिक अधिसूचना ध्यान से पढ़ें। पात्रता, तारीख और शुल्क में बदलाव संभव है।</p></div></aside>
 </div></div>
 <footer class="footer">Sarkari Suchna एक स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं। आवेदन से पहले आधिकारिक नोटिस अवश्य जाँचें।</footer>
 <button class="backtop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="ऊपर जाएँ">↑</button>
 <script>
 function copyArticleLink(){const url=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert('लेख का लिंक कॉपी हो गया।')).catch(()=>window.prompt('लिंक कॉपी करें:',url));}else{window.prompt('लिंक कॉपी करें:',url);}}
 function shareArticle(){const data={title:document.title,text:'Sarkari Suchna पर यह जानकारी देखें',url:location.href};if(navigator.share){navigator.share(data).catch(()=>{});}else{copyArticleLink();}}
-const content=document.getElementById('articleContent'),toc=document.getElementById('toc');
-if(content&&toc){let n=0;content.querySelectorAll('h2,h3').forEach(h=>{if(!h.id)h.id='section-'+(++n);const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName==='H3')a.className='sub';li.appendChild(a);toc.appendChild(li);});if(!toc.children.length)toc.parentElement.style.display='none';}
+const content=document.getElementById('articleContent');
+if(content){content.querySelectorAll('table').forEach(table=>{if(!table.parentElement.classList.contains('table-scroll')){const wrap=document.createElement('div');wrap.className='table-scroll';table.parentNode.insertBefore(wrap,table);wrap.appendChild(table);}});}
 window.addEventListener('scroll',()=>{const d=document.documentElement,max=d.scrollHeight-d.clientHeight,p=max>0?d.scrollTop/max*100:0;document.getElementById('progress').style.width=p+'%';},{passive:true});
 </script>
 </body></html>
