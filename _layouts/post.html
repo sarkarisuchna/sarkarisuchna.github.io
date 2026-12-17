@@ -2,7 +2,7 @@
 <html lang="{{ page.lang | default: 'hi' }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ page.seo_title | default: page.title | escape }} | Sarkari Suchna</title>
 <meta name="description" content="{{ page.seo_description | default: page.summary | strip_html | escape }}">
 <meta name="robots" content="index,follow">
@@ -12,57 +12,96 @@
 <meta property="og:type" content="article">
 {% if page.featured_image %}<meta property="og:image" content="{{ page.featured_image | absolute_url }}">{% endif %}
 <style>
-:root{--navy:#102a43;--blue:#155eef;--ink:#182230;--muted:#667085;--bg:#f4f7fb;--line:#e5eaf1}
+:root{--navy:#102a43;--blue:#155eef;--blue-dark:#1248bd;--ink:#182230;--muted:#667085;--bg:#f3f6fb;--line:#e5eaf1;--soft:#f6f8fc}
 *{box-sizing:border-box}
-html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
-body{margin:0;min-width:320px;width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.8}
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;width:100%;max-width:100%;min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.78}
+img,svg,video,iframe{max-width:100%;height:auto}
 a{color:var(--blue);overflow-wrap:anywhere}
-header{background:#fff;border-bottom:1px solid var(--line)}
-.wrap{width:min(100% - 32px,900px);margin:0 auto;padding:16px 0}
-.brand{font-weight:800;color:var(--navy);text-decoration:none;font-size:21px}
-main{width:min(100% - 32px,900px);margin:clamp(12px,3vw,28px) auto;padding:clamp(16px,4vw,42px);background:#fff;border:1px solid var(--line);border-radius:16px;min-width:0}
-h1{line-height:1.3;color:var(--navy);font-size:clamp(25px,4vw,38px);margin:0 0 12px;overflow-wrap:anywhere}
-h2,h3{color:var(--navy);line-height:1.4;overflow-wrap:anywhere}
-h2{font-size:clamp(21px,3vw,28px);margin-top:1.7em}
-h3{font-size:clamp(18px,2.5vw,22px)}
-.meta{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.summary{font-size:clamp(16px,2vw,18px);color:#475467}
-.content{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
-.content img{display:block;max-width:100%;width:auto;height:auto;margin:18px auto;border-radius:12px}
-.content table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;border-spacing:0;margin:18px 0;font-size:14px}
-.content th,.content td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;min-width:90px}
-.content th{background:#f2f6fc;color:var(--navy);font-weight:750}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{width:100%;max-width:960px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;color:var(--navy);text-decoration:none;font-size:19px;letter-spacing:-.2px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:var(--navy);font-size:13px;font-weight:750;text-decoration:none;cursor:pointer}
+.page{width:calc(100% - 32px);max-width:900px;min-width:0;margin:24px auto 30px;padding:clamp(18px,4vw,42px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px rgba(16,42,67,.05)}
+article{width:100%;max-width:100%;min-width:0}
+h1{line-height:1.32;color:var(--navy);font-size:clamp(25px,4vw,38px);letter-spacing:-.5px;margin:0 0 12px;overflow-wrap:anywhere}
+h2,h3{color:var(--navy);line-height:1.42;overflow-wrap:anywhere}
+h2{font-size:clamp(21px,3vw,27px);margin:1.7em 0 .65em;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{font-size:clamp(18px,2.5vw,22px);margin:1.35em 0 .55em}
+.meta{color:var(--muted);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.category{background:#eaf1ff;color:var(--blue-dark);border-radius:30px;padding:3px 10px;font-weight:750}
+.summary{font-size:clamp(16px,2vw,18px);color:#475467;margin:18px 0}
+.action-panel{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.action-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:11px 16px;border-radius:10px;background:var(--blue);color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(21,94,239,.16)}
+.action-link.secondary{background:#eef4ff;color:var(--blue-dark)!important;border:1px solid #d7e4ff;box-shadow:none}
+.featured-wrap{width:100%;max-width:100%;min-width:0;margin:18px 0 24px;overflow:hidden;border-radius:14px;background:var(--soft)}
+.featured-image{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain;margin:0!important;border-radius:0!important}
+.content{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+.content img{display:block;width:auto;max-width:100%!important;height:auto!important;margin:18px auto;border-radius:12px}
+.content table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-collapse:collapse;border-spacing:0;margin:18px 0;font-size:14px}
+.content th,.content td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;min-width:100px}
+.content th{background:#edf3fc;color:var(--navy);font-weight:750}
 .content tr:nth-child(even) td{background:#fafcff}
 .content ul,.content ol{padding-left:1.4em}
-.content li{padding-left:2px;margin:5px 0}
-.content blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);background:#f5f8ff}
-.content pre{max-width:100%;overflow-x:auto;padding:14px;background:#f4f7fb;border-radius:10px}
-.content p{margin:12px 0}
-.source{background:#f4f7fb;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:26px;overflow-wrap:anywhere}
-footer{width:min(100% - 32px,900px);margin:0 auto;padding:0 0 30px;color:var(--muted);font-size:13px}
+.content li{padding-left:2px;margin:7px 0}
+.content blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);background:#f5f8ff;border-radius:0 10px 10px 0}
+.content pre{max-width:100%;overflow-x:auto;padding:14px;background:var(--soft);border-radius:10px}
+.content p{margin:13px 0}
+.content a{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.content a:hover{color:var(--blue-dark)}
+.source{background:#f4f7fb;border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:28px;overflow-wrap:anywhere}
+.source a{display:inline-block;margin-top:6px;font-weight:750}
+.site-footer{width:100%;max-width:900px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:13px;text-align:center}
 @media(max-width:600px){
  body{line-height:1.72}
- main{width:100%;margin:10px 0;padding:18px 15px;border-left:0;border-right:0;border-radius:0}
- .wrap,footer{width:calc(100% - 30px)}
+ .header-inner{padding:11px 15px}
+ .brand{font-size:17px}
+ .header-actions .small-btn{padding:7px 9px;font-size:12px}
+ .page{width:100%;max-width:100%;margin:10px 0 22px;padding:19px 15px;border-left:0;border-right:0;border-radius:0;box-shadow:none}
  h1{font-size:25px}
- .summary{font-size:16px}
- .content table{font-size:13px}
- .content th,.content td{padding:8px 10px;min-width:105px}
+ h2{font-size:21px;margin-top:1.45em}
+ .summary{font-size:15px}
+ .action-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .action-link{font-size:12px;padding:10px 8px;min-height:43px;text-align:center}
+ .featured-wrap{margin:15px 0 20px;border-radius:10px}
+ .content table{font-size:12px}
+ .content th,.content td{padding:8px 9px;min-width:105px}
+ .site-footer{font-size:12px}
 }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="{{ '/' | relative_url }}">← Sarkari Suchna</a></div></header>
-<main>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="{{ '/' | relative_url }}">← Sarkari Suchna</a>
+<div class="header-actions">
+<a class="small-btn" href="{{ '/' | relative_url }}">होम</a>
+<button class="small-btn" type="button" onclick="shareArticle()">शेयर करें</button>
+<button class="small-btn" type="button" onclick="copyArticleLink()">लिंक कॉपी</button>
+</div>
+</div></header>
+<main class="page">
 <article>
 <h1>{{ page.title | escape }}</h1>
-<div class="meta">{{ page.date | date: "%d-%m-%Y" }} · {{ page.category | escape }}</div>
+<div class="meta"><span>{{ page.date | date: "%d-%m-%Y" }}</span><span class="category">{{ page.category | escape }}</span></div>
 {% if page.summary %}<p class="summary">{{ page.summary | escape }}</p>{% endif %}
-{% if page.featured_image %}<p><img src="{{ page.featured_image | relative_url }}" alt="{{ page.title | escape }}"></p>{% endif %}
+{% if page.slug == 'bihar-sarkari-naukri-2026-27' %}
+<div class="action-panel" aria-label="महत्वपूर्ण आवेदन लिंक">
+<a class="action-link" href="https://bpsconline.bihar.gov.in/" target="_blank" rel="noopener noreferrer">ऑनलाइन आवेदन करें ↗</a>
+<a class="action-link secondary" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer">BPSC आधिकारिक वेबसाइट ↗</a>
+<a class="action-link secondary" href="https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf" target="_blank" rel="noopener noreferrer">AEDO नोटिफिकेशन PDF ↗</a>
+<a class="action-link secondary" href="https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-8n7etp.pdf" target="_blank" rel="noopener noreferrer">कृषि भर्ती नोटिस ↗</a>
+</div>
+{% endif %}
+{% if page.featured_image %}<div class="featured-wrap"><img class="featured-image" src="{{ page.featured_image | relative_url }}" alt="{{ page.title | escape }}" loading="eager"></div>{% endif %}
 <div class="content">{{ content }}</div>
-{% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत:</strong> <a href="{{ page.official_source | escape }}" rel="nofollow noopener" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें</a></div>{% endif %}
+{% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत:</strong><br><a href="{{ page.official_source | escape }}" rel="nofollow noopener noreferrer" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें ↗</a></div>{% endif %}
 </article>
 </main>
-<footer>महत्वपूर्ण जानकारी के लिए संबंधित विभाग की आधिकारिक सूचना अवश्य जाँचें। Sarkari Suchna सरकारी वेबसाइट नहीं है।</footer>
+<footer class="site-footer">महत्वपूर्ण जानकारी के लिए संबंधित विभाग की आधिकारिक सूचना अवश्य जाँचें। Sarkari Suchna सरकारी वेबसाइट नहीं है।</footer>
+<script>
+function copyArticleLink(){const url=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert('लेख का लिंक कॉपी हो गया।')).catch(()=>window.prompt('लिंक कॉपी करें:',url));}else{window.prompt('लिंक कॉपी करें:',url);}}
+function shareArticle(){const data={title:document.title,text:'Sarkari Suchna पर यह जानकारी देखें',url:location.href};if(navigator.share){navigator.share(data).catch(()=>{});}else{copyArticleLink();}}
+</script>
 </body>
 </html>
