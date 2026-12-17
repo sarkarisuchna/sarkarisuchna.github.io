@@ -7,7 +7,7 @@ category: बिहार अपडेट
 summary: "बिहार में BPSC AEDO के 935 और कृषि विभाग के 147 पदों पर भर्ती की जानकारी। योग्यता, आयु सीमा, वेतन, चयन प्रक्रिया, जरूरी तारीखें और आधिकारिक आवेदन लिंक देखें।"
 seo_title: "Bihar Sarkari Naukri 2026–27: 1,082 पद, योग्यता, आवेदन तारीख"
 seo_description: "BPSC AEDO 935 पद और कृषि विभाग 147 पद भर्ती 2026–27 की पूरी जानकारी, योग्यता, उम्र, फीस, चयन प्रक्रिया और आधिकारिक लिंक।"
-official_source: "[BPSC आधिकारिक वेबसाइट खोलें](https://bpsc.bihar.gov.in/)"
+official_source: "https://bpsc.bihar.gov.in/"
 featured_image: /assets/uploads/bihar-sarkari-naukri-2026-27.svg
 published: true
 ---
@@ -173,13 +173,15 @@ BPSC ने कृषि विभाग, बिहार के अंतर्
 
 ## महत्वपूर्ण आधिकारिक लिंक
 
-| विवरण | लिंक |
+नीचे दिए गए लिंक संबंधित आधिकारिक वेबसाइट और विज्ञापन दस्तावेज़ खोलते हैं। आवेदन से पहले नोटिफिकेशन पढ़ें।
+
+| विवरण | आधिकारिक लिंक |
 |---|---|
-| BPSC आधिकारिक वेबसाइट | [BPSC आधिकारिक वेबसाइट खोलें](https://bpsc.bihar.gov.in/) |
-| BPSC ऑनलाइन आवेदन पोर्टल | [BPSC ऑनलाइन आवेदन पोर्टल खोलें](https://bpsconline.bihar.gov.in/) |
-| AEDO विज्ञापन 16/2026 – आधिकारिक PDF | [BPSC आधिकारिक वेबसाइट खोलें](https://bpsc.bihar.gov.in/)wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf |
-| AEDO आवेदन/तारीख संबंधी आधिकारिक सूचना | [BPSC आधिकारिक वेबसाइट खोलें](https://bpsc.bihar.gov.in/)wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf |
-| कृषि विभाग विज्ञापन 17/2026–21/2026 की तारीख संबंधी आधिकारिक सूचना | [BPSC आधिकारिक वेबसाइट खोलें](https://bpsc.bihar.gov.in/)wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-8n7etp.pdf |
+| BPSC आधिकारिक वेबसाइट | [BPSC वेबसाइट खोलें](https://bpsc.bihar.gov.in/) |
+| BPSC ऑनलाइन आवेदन पोर्टल | [ऑनलाइन आवेदन पोर्टल खोलें](https://bpsconline.bihar.gov.in/) |
+| AEDO विज्ञापन 16/2026 | [आधिकारिक विज्ञापन PDF देखें](https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf) |
+| AEDO आवेदन/तारीख संबंधी सूचना | [आधिकारिक सूचना PDF देखें](https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf) |
+| कृषि विभाग भर्ती संबंधी सूचना | [आधिकारिक सूचना PDF देखें](https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-8n7etp.pdf) |
 
 ## अक्सर पूछे जाने वाले सवाल (FAQ)
 
