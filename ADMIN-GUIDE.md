@@ -57,3 +57,9 @@
 
 ## Help
 Public contact email: sarkarisuchna309@gmail.com
+
+
+## Website owner / Founder profile
+- Founder name displayed on the About page: **Karan Singh**.
+- Founder designation: **Founder – Sarkari Suchna**.
+- The founder's original photo is intended for `assets/uploads/karan-singh-founder.webp`; do not apply AI edits, filters, face changes or retouching. Add the exact original uploaded image bytes before enabling its image element on the public About page.
