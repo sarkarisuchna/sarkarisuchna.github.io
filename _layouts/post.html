@@ -12,96 +12,139 @@
 <meta property="og:type" content="article">
 {% if page.featured_image %}<meta property="og:image" content="{{ page.featured_image | absolute_url }}">{% endif %}
 <style>
-:root{--navy:#102a43;--blue:#155eef;--blue-dark:#1248bd;--ink:#182230;--muted:#667085;--bg:#f3f6fb;--line:#e5eaf1;--soft:#f6f8fc}
+:root{--navy:#102a43;--blue:#155eef;--blue2:#0d47b5;--ink:#202b3c;--muted:#697586;--bg:#f3f6fb;--line:#e5eaf1;--pale:#eef4ff;--gold:#f5b942}
 *{box-sizing:border-box}
-html{width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth}
-body{margin:0;width:100%;max-width:100%;min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.78}
+html{scroll-behavior:smooth;scroll-padding-top:90px;max-width:100%;overflow-x:hidden}
+body{margin:0;min-width:320px;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.78}
 img,svg,video,iframe{max-width:100%;height:auto}
 a{color:var(--blue);overflow-wrap:anywhere}
-.site-header{background:#fff;border-bottom:1px solid var(--line)}
-.header-inner{width:100%;max-width:960px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:850;color:var(--navy);text-decoration:none;font-size:19px;letter-spacing:-.2px}
+.progress{position:fixed;z-index:20;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),#ff8b36)}
+.site-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 14px #102a4308}
+.header-inner{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:850;font-size:19px}
+.brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#155eef,#102a43);color:white;font-size:17px}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-.small-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:var(--navy);font-size:13px;font-weight:750;text-decoration:none;cursor:pointer}
-.page{width:calc(100% - 32px);max-width:900px;min-width:0;margin:24px auto 30px;padding:clamp(18px,4vw,42px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px rgba(16,42,67,.05)}
-article{width:100%;max-width:100%;min-width:0}
-h1{line-height:1.32;color:var(--navy);font-size:clamp(25px,4vw,38px);letter-spacing:-.5px;margin:0 0 12px;overflow-wrap:anywhere}
-h2,h3{color:var(--navy);line-height:1.42;overflow-wrap:anywhere}
-h2{font-size:clamp(21px,3vw,27px);margin:1.7em 0 .65em;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h3{font-size:clamp(18px,2.5vw,22px);margin:1.35em 0 .55em}
-.meta{color:var(--muted);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
-.category{background:#eaf1ff;color:var(--blue-dark);border-radius:30px;padding:3px 10px;font-weight:750}
-.summary{font-size:clamp(16px,2vw,18px);color:#475467;margin:18px 0}
-.action-panel{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
-.action-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:11px 16px;border-radius:10px;background:var(--blue);color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(21,94,239,.16)}
-.action-link.secondary{background:#eef4ff;color:var(--blue-dark)!important;border:1px solid #d7e4ff;box-shadow:none}
-.featured-wrap{width:100%;max-width:100%;min-width:0;margin:18px 0 24px;overflow:hidden;border-radius:14px;background:var(--soft)}
+.small-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--navy);font-size:13px;font-weight:750;cursor:pointer;text-decoration:none}
+.small-btn:hover{background:var(--pale);border-color:#c9d9ff}
+.shell{max-width:1180px;margin:24px auto 34px;padding:0 20px}
+.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{text-decoration:none;font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.page{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.6vw,42px);box-shadow:0 12px 34px rgba(16,42,67,.055)}
+article{min-width:0;max-width:100%}
+.kicker{display:inline-flex;align-items:center;gap:7px;color:var(--blue2);background:var(--pale);border:1px solid #dce7ff;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:800;margin-bottom:13px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color:var(--navy);margin:0 0 14px;overflow-wrap:anywhere}
+.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.meta-item{display:inline-flex;align-items:center;gap:5px}
+.dot{width:4px;height:4px;border-radius:50%;background:#aab5c4}
+.summary{font-size:clamp(16px,1.6vw,18px);line-height:1.8;color:#526174;margin:18px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.stat{padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#f8faff);min-width:0}
+.stat strong{display:block;color:var(--navy);font-size:clamp(20px,2.4vw,27px);line-height:1.2}
+.stat span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.action-panel{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}
+.action-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 15px;border-radius:11px;background:var(--blue);color:#fff!important;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 5px 14px #155eef26}
+.action-link:hover{background:var(--blue2);transform:translateY(-1px)}
+.action-link.secondary{background:#f1f5ff;color:var(--blue2)!important;border:1px solid #d9e5ff;box-shadow:none}
+.featured-wrap{width:100%;max-width:100%;min-width:0;margin:20px 0 26px;overflow:hidden;border-radius:15px;background:#eef3fb;border:1px solid var(--line)}
 .featured-image{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain;margin:0!important;border-radius:0!important}
-.content{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
-.content img{display:block;width:auto;max-width:100%!important;height:auto!important;margin:18px auto;border-radius:12px}
-.content table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-collapse:collapse;border-spacing:0;margin:18px 0;font-size:14px}
-.content th,.content td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;min-width:100px}
-.content th{background:#edf3fc;color:var(--navy);font-weight:750}
-.content tr:nth-child(even) td{background:#fafcff}
-.content ul,.content ol{padding-left:1.4em}
-.content li{padding-left:2px;margin:7px 0}
-.content blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);background:#f5f8ff;border-radius:0 10px 10px 0}
-.content pre{max-width:100%;overflow-x:auto;padding:14px;background:var(--soft);border-radius:10px}
+.content{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal;font-size:16px}
+.content h2{font-size:clamp(21px,2.3vw,27px);line-height:1.4;color:var(--navy);margin:1.9em 0 .7em;padding:0 0 9px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.content h3{font-size:clamp(18px,2vw,21px);line-height:1.45;color:#173b61;margin:1.45em 0 .55em;scroll-margin-top:90px}
 .content p{margin:13px 0}
-.content a{font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.content a:hover{color:var(--blue-dark)}
-.source{background:#f4f7fb;border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:28px;overflow-wrap:anywhere}
-.source a{display:inline-block;margin-top:6px;font-weight:750}
-.site-footer{width:100%;max-width:900px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:13px;text-align:center}
+.content a{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.content a:hover{color:var(--blue2)}
+.content img{display:block;width:auto;max-width:100%!important;height:auto!important;margin:20px auto;border-radius:13px}
+.content table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:18px 0 24px;font-size:14px;border:1px solid var(--line);border-radius:12px}
+.content th,.content td{padding:11px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:105px}
+.content th{background:#edf3fc;color:var(--navy);font-weight:800;white-space:nowrap}
+.content tr:last-child td{border-bottom:0}.content th:last-child,.content td:last-child{border-right:0}
+.content tr:nth-child(even) td{background:#fafcff}
+.content ul,.content ol{padding-left:1.45em}
+.content li{padding-left:3px;margin:8px 0}
+.content blockquote{margin:18px 0;padding:14px 17px;border-left:4px solid var(--blue);background:#f3f7ff;border-radius:0 12px 12px 0}
+.content pre{max-width:100%;overflow-x:auto;padding:14px;background:#f6f8fb;border-radius:10px}
+.sidebar{position:sticky;top:82px;display:grid;gap:14px}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 8px 24px #102a4308}
+.side-card h3{font-size:15px;color:var(--navy);margin:0 0 12px}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toc-list a{font-size:13px;line-height:1.45;color:#526174;text-decoration:none;display:block;padding:5px 7px;border-radius:7px}
+.toc-list a:hover{background:var(--pale);color:var(--blue2)}
+.toc-list .sub{padding-left:15px;font-size:12px}
+.side-note{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
+.source{background:#f6f8fc;border:1px solid var(--line);padding:16px;border-radius:13px;margin-top:28px;overflow-wrap:anywhere;font-size:14px}
+.source a{display:inline-block;margin-top:6px;font-weight:800}
+.footer{max-width:1180px;margin:auto;padding:0 20px 30px;color:var(--muted);font-size:12px;text-align:center}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:8;width:42px;height:42px;border:0;border-radius:50%;background:var(--navy);color:white;font-size:20px;box-shadow:0 6px 18px #102a4333;cursor:pointer}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;grid-template-columns:1fr}.side-card.toc-card{display:none}.shell{max-width:760px}}
 @media(max-width:600px){
  body{line-height:1.72}
- .header-inner{padding:11px 15px}
- .brand{font-size:17px}
+ .header-inner{padding:10px 14px}.brand{font-size:17px}.brand-mark{width:33px;height:33px}
  .header-actions .small-btn{padding:7px 9px;font-size:12px}
- .page{width:100%;max-width:100%;margin:10px 0 22px;padding:19px 15px;border-left:0;border-right:0;border-radius:0;box-shadow:none}
- h1{font-size:25px}
- h2{font-size:21px;margin-top:1.45em}
+ .shell{width:100%;padding:0;margin:10px 0 24px}
+ .breadcrumb{padding:0 15px;font-size:12px}
+ .page{width:100%;max-width:100%;padding:20px 16px;border-left:0;border-right:0;border-radius:0;box-shadow:none}
+ h1{font-size:25px;letter-spacing:-.35px}
  .summary{font-size:15px}
+ .stats{gap:7px}.stat{padding:11px 8px;border-radius:11px}.stat strong{font-size:21px}.stat span{font-size:11px}
  .action-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .action-link{font-size:12px;padding:10px 8px;min-height:43px;text-align:center}
- .featured-wrap{margin:15px 0 20px;border-radius:10px}
- .content table{font-size:12px}
- .content th,.content td{padding:8px 9px;min-width:105px}
- .site-footer{font-size:12px}
+ .action-link{font-size:12px;padding:9px 7px;min-height:44px;text-align:center}
+ .featured-wrap{margin:16px 0 21px;border-radius:10px}
+ .content{font-size:15px}.content h2{font-size:21px;margin-top:1.55em}.content h3{font-size:18px}
+ .content table{font-size:12px}.content th,.content td{padding:9px 10px;min-width:105px}
+ .side-card{border-radius:0;border-left:0;border-right:0}
+ .footer{padding:0 15px 24px}
 }
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="{{ '/' | relative_url }}">← Sarkari Suchna</a>
+<a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">सू</span><span>Sarkari Suchna</span></a>
 <div class="header-actions">
 <a class="small-btn" href="{{ '/' | relative_url }}">होम</a>
-<button class="small-btn" type="button" onclick="shareArticle()">शेयर करें</button>
+<button class="small-btn" type="button" onclick="shareArticle()">शेयर ↗</button>
 <button class="small-btn" type="button" onclick="copyArticleLink()">लिंक कॉपी</button>
 </div>
 </div></header>
-<main class="page">
-<article>
+<div class="shell">
+<div class="breadcrumb"><a href="{{ '/' | relative_url }}">होम</a> / <span>{{ page.category | escape }}</span> / <span>आर्टिकल</span></div>
+<div class="layout">
+<main class="page"><article>
+<div class="kicker">✓ जानकारी और आधिकारिक स्रोत के साथ</div>
 <h1>{{ page.title | escape }}</h1>
-<div class="meta"><span>{{ page.date | date: "%d-%m-%Y" }}</span><span class="category">{{ page.category | escape }}</span></div>
+<div class="meta"><span class="meta-item">📅 {{ page.date | date: "%d %B %Y" }}</span><span class="dot"></span><span class="meta-item">{{ page.category | escape }}</span><span class="dot"></span><span class="meta-item">Sarkari Suchna टीम</span></div>
 {% if page.summary %}<p class="summary">{{ page.summary | escape }}</p>{% endif %}
 {% if page.slug == 'bihar-sarkari-naukri-2026-27' %}
-<div class="action-panel" aria-label="महत्वपूर्ण आवेदन लिंक">
+<div class="stats">
+<div class="stat"><strong>1,082</strong><span>कुल पदों की जानकारी</span></div>
+<div class="stat"><strong>935</strong><span>BPSC AEDO पद</span></div>
+<div class="stat"><strong>147</strong><span>कृषि विभाग पद</span></div>
+</div>
+<div class="action-panel" aria-label="महत्वपूर्ण आधिकारिक लिंक">
 <a class="action-link" href="https://bpsconline.bihar.gov.in/" target="_blank" rel="noopener noreferrer">ऑनलाइन आवेदन करें ↗</a>
-<a class="action-link secondary" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer">BPSC आधिकारिक वेबसाइट ↗</a>
+<a class="action-link secondary" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer">BPSC वेबसाइट ↗</a>
 <a class="action-link secondary" href="https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf" target="_blank" rel="noopener noreferrer">AEDO नोटिफिकेशन PDF ↗</a>
 <a class="action-link secondary" href="https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-8n7etp.pdf" target="_blank" rel="noopener noreferrer">कृषि भर्ती नोटिस ↗</a>
 </div>
 {% endif %}
 {% if page.featured_image %}<div class="featured-wrap"><img class="featured-image" src="{{ page.featured_image | relative_url }}" alt="{{ page.title | escape }}" loading="eager"></div>{% endif %}
-<div class="content">{{ content }}</div>
-{% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत:</strong><br><a href="{{ page.official_source | escape }}" rel="nofollow noopener noreferrer" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें ↗</a></div>{% endif %}
-</article>
-</main>
-<footer class="site-footer">महत्वपूर्ण जानकारी के लिए संबंधित विभाग की आधिकारिक सूचना अवश्य जाँचें। Sarkari Suchna सरकारी वेबसाइट नहीं है।</footer>
+<div class="content" id="articleContent">{{ content }}</div>
+{% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत</strong><br><a href="{{ page.official_source | escape }}" rel="nofollow noopener noreferrer" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें ↗</a></div>{% endif %}
+</article></main>
+<aside class="sidebar">
+<div class="side-card toc-card"><h3>इस लेख में</h3><ul class="toc-list" id="toc"></ul></div>
+<div class="side-card"><h3>महत्वपूर्ण सूचना</h3><p class="side-note">आवेदन करने से पहले संबंधित विभाग की आधिकारिक अधिसूचना ध्यान से पढ़ें। पात्रता, तारीख और शुल्क में बदलाव संभव है।</p></div>
+<div class="side-card"><h3>लेख शेयर करें</h3><p class="side-note">यह जानकारी उपयोगी लगी हो तो अपने दोस्तों और अभ्यर्थियों के साथ साझा करें।</p><div style="margin-top:10px"><button class="small-btn" type="button" onclick="shareArticle()">अभी शेयर करें ↗</button></div></div>
+</aside>
+</div></div>
+<footer class="footer">Sarkari Suchna एक स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं। आवेदन से पहले आधिकारिक नोटिस अवश्य जाँचें।</footer>
+<button class="backtop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="ऊपर जाएँ">↑</button>
 <script>
 function copyArticleLink(){const url=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert('लेख का लिंक कॉपी हो गया।')).catch(()=>window.prompt('लिंक कॉपी करें:',url));}else{window.prompt('लिंक कॉपी करें:',url);}}
 function shareArticle(){const data={title:document.title,text:'Sarkari Suchna पर यह जानकारी देखें',url:location.href};if(navigator.share){navigator.share(data).catch(()=>{});}else{copyArticleLink();}}
+const content=document.getElementById('articleContent'),toc=document.getElementById('toc');
+if(content&&toc){let n=0;content.querySelectorAll('h2,h3').forEach(h=>{if(!h.id)h.id='section-'+(++n);const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName==='H3')a.className='sub';li.appendChild(a);toc.appendChild(li);});if(!toc.children.length)toc.parentElement.style.display='none';}
+window.addEventListener('scroll',()=>{const d=document.documentElement,max=d.scrollHeight-d.clientHeight,p=max>0?d.scrollTop/max*100:0;document.getElementById('progress').style.width=p+'%';},{passive:true});
 </script>
-</body>
-</html>
+</body></html>
