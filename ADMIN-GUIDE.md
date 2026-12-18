@@ -67,24 +67,34 @@ Public contact email: sarkarisuchna309@gmail.com
 
 ## Draft review and preview workflow
 
-### Safe drafting
-1. Open Pages CMS and select the **review** branch before creating or editing an article.
-2. Keep **Publish this article** OFF while the article is being drafted. Jekyll normally excludes posts with `published: false` from the production site; the home page also explicitly filters them out.
-3. Save changes on the `review` branch. Do not save draft work directly to `main`.
-4. Review the article text, official source links, images and mobile layout before publishing.
-5. When approved, merge the reviewed change into `main`. Only then will it be eligible for the public website.
+### 1. Select the review branch in Pages CMS
+1. Open https://app.pagescms.org/ and open the Sarkari Suchna repository.
+2. Use the repository's branch selector to choose **review**. Pages CMS works on one branch at a time; the selected branch receives every save.
+3. Confirm that **review** is selected before creating or editing an article. Do not save draft work to **main**.
+4. Create or edit the article and leave **Publish this article** OFF while it is being checked.
+5. Save. This creates a commit on **review**, not on the public branch.
 
-### Live preview setup (one-time Cloudflare Pages connection)
-The GitHub repository currently publishes the production website through GitHub Pages. GitHub Pages does not automatically provide a separate live preview website for each review branch.
+### 2. Preview the article
+Open the Firebase review website:
+https://sarkari-suchna-preview--review-u71pqsrs.web.app
 
-To get a browser-based preview:
-1. Create a free Cloudflare account and open **Workers & Pages → Create application → Pages → Connect to Git**.
-2. Connect the GitHub repository `sarkarisuchna/sarkarisuchna.github.io`.
-3. Set the production branch to `main`.
-4. For a Jekyll build, use build command `jekyll build` and output directory `_site`. If Cloudflare asks for a Ruby version, select a supported version compatible with the repository's Jekyll setup.
-5. In **Settings → Builds & deployments → Branch control**, enable preview deployments for the `review` branch.
-6. Save a test article on the `review` branch and open the preview deployment URL shown by Cloudflare.
+The preview deploys automatically when the **review** branch receives a push. Check the article, official links, images and mobile layout. The current Firebase preview channel is temporary and expires after seven days; a later successful review-branch deployment refreshes the preview URL.
 
-**Important privacy note:** Cloudflare preview URLs are public by default. Do not put private, personal or confidential information in draft articles. Set up Cloudflare Access protection before sharing previews if you need restricted access.
+### 3. Make the article public
+1. After the preview is approved, open GitHub Pull Requests:
+   https://github.com/sarkarisuchna/sarkarisuchna.github.io/pulls
+2. Create a pull request with **base: main** and **compare: review**.
+3. Check the changed files and article content. Merge only when everything is approved.
+4. The production website is built from **main**. After the production deployment/build succeeds, the article becomes public on:
+   https://sarkarisuchna.github.io/
 
-Cloudflare setup requires signing in to Cloudflare and granting it GitHub repository access; it cannot be completed from the GitHub file editor alone.
+### Important branch rule
+- **review** = drafting and preview only.
+- **main** = public production website.
+- Pages CMS saves to whichever branch is selected. The branch is not fixed by `.pages.yml`; always check the branch selector before saving.
+- Keep **Publish this article** OFF during drafting. Turn it ON for the final public release if the article should appear on the homepage and public article listings.
+- Never merge unreviewed content into **main**.
+
+### Preview hosting
+Firebase Hosting preview project: `sarkari-suchna-preview`.
+The preview site is deployed by the GitHub Actions workflow `.github/workflows/firebase-preview.yml` whenever **review** receives a push. Preview URLs are public by default, so do not store private or confidential information in draft posts.
