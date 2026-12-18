@@ -52,9 +52,10 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <a class="cat" href="#latest" onclick="setCategory('बिहार अपडेट')"><span>📍</span>बिहार अपडेट</a>
 </div></section>
 <div class="notice">⚠️ <b>महत्वपूर्ण:</b> Sarkari Suchna एक सूचना पोर्टल है, सरकारी वेबसाइट नहीं। अंतिम और प्रमाणिक जानकारी के लिए संबंधित आधिकारिक नोटिस देखें।</div>
-<section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">नए लेख जल्द जोड़े जाएँगे</p></div>
+<section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">{{ public_posts.size }} प्रकाशित लेख</p></div>
+{% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}
 <div class="grid" id="articles">
-{% for post in site.posts %}
+{% for post in public_posts %}
 <article class="article" data-category="{{ post.category | escape }}">
 <div class="meta"><span class="pill">{{ post.category | escape }}</span><span>{{ post.date | date: "%d-%m-%Y" }}</span></div>
 <h3>{{ post.title | escape }}</h3>
@@ -62,7 +63,7 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <a class="more" href="{{ post.url | relative_url }}">लेख पढ़ें →</a>
 </article>
 {% endfor %}
-</div><div class="empty" id="empty" {% if site.posts.size == 0 %}style="display:block"{% endif %}>{% if site.posts.size == 0 %}अभी कोई सत्यापित लेख प्रकाशित नहीं है।{% else %}कोई लेख नहीं मिला। दूसरा शब्द खोजें।{% endif %}</div></section>
+</div><div class="empty" id="empty" {% if public_posts.size == 0 %}style="display:block"{% endif %}>{% if public_posts.size == 0 %}अभी कोई सत्यापित लेख प्रकाशित नहीं है।{% else %}कोई लेख नहीं मिला। दूसरा शब्द खोजें।{% endif %}</div></section>
 <section class="section"><div class="section-head"><h2>हमारा उद्देश्य</h2></div><p style="color:#596579;margin-top:0">Sarkari Suchna का उद्देश्य सरकारी भर्तियों, परीक्षाओं, योजनाओं और शिक्षा से जुड़ी सार्वजनिक सूचनाओं को सरल हिंदी में पाठकों तक पहुँचाना है। हर अपडेट के साथ आधिकारिक स्रोत देना हमारी प्राथमिकता होगी।</p></section>
 </main>
 <footer><div class="wrap"><div class="foot"><div><b style="font-size:20px">Sarkari Suchna</b><p>सरकारी नौकरी, रिजल्ट, योजनाओं और शिक्षा से जुड़ी जानकारी का स्वतंत्र सूचना पोर्टल।</p></div><div><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="copyright">© <span id="year"></span> Sarkari Suchna. All rights reserved.</div></div></footer>
