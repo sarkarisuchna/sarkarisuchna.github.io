@@ -42,7 +42,7 @@ seo_description: >-
   Tags: Ration Card, eKYC, Bihar Ration Card, Mera eKYC, Sarkari Yojana
 official_source: https://sarkarisuchna.github.io/
 featured_image: /assets/uploads/file_00000000c8a8820ab19725f5155e615f.png
-published: false
+published: true
 ---
 # **घर बैठे राशन कार्ड की e-KYC कैसे करें 2026? मोबाइल से चेहरे द्वारा करें सत्यापन, जानें पूरा तरीका और जरूरी ऐप**
 
