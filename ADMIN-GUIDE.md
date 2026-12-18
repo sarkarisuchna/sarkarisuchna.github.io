@@ -24,7 +24,7 @@
 9. **Featured image:** Upload a relevant image you own or are allowed to use. Keep it wide and readable on mobile.
 10. **Publish this article:** Leave this OFF while drafting. Turn it ON only after checking facts, dates, eligibility, fees and every link.
 11. **Article content:** Write the full article in the rich-text editor. Use headings, short paragraphs, bullet lists, tables and descriptive links. Avoid pasting huge unformatted blocks.
-12. Save the article. If you used a review branch, inspect the change and merge it into `main) only after approval.
+12. Save the article. If you used a review branch, inspect the change and merge it into `main` only after approval.
 
 ## Recommended article structure
 - Short introduction: what has been announced and by which department.
@@ -63,3 +63,28 @@ Public contact email: sarkarisuchna309@gmail.com
 - Founder name displayed on the About page: **Karan Singh**.
 - Founder designation: **Founder – Sarkari Suchna**.
 - The founder's original photo is intended for `assets/uploads/karan-singh-founder.webp`; do not apply AI edits, filters, face changes or retouching. Add the exact original uploaded image bytes before enabling its image element on the public About page.
+
+
+## Draft review and preview workflow
+
+### Safe drafting
+1. Open Pages CMS and select the **review** branch before creating or editing an article.
+2. Keep **Publish this article** OFF while the article is being drafted. Jekyll normally excludes posts with `published: false` from the production site; the home page also explicitly filters them out.
+3. Save changes on the `review` branch. Do not save draft work directly to `main`.
+4. Review the article text, official source links, images and mobile layout before publishing.
+5. When approved, merge the reviewed change into `main`. Only then will it be eligible for the public website.
+
+### Live preview setup (one-time Cloudflare Pages connection)
+The GitHub repository currently publishes the production website through GitHub Pages. GitHub Pages does not automatically provide a separate live preview website for each review branch.
+
+To get a browser-based preview:
+1. Create a free Cloudflare account and open **Workers & Pages → Create application → Pages → Connect to Git**.
+2. Connect the GitHub repository `sarkarisuchna/sarkarisuchna.github.io`.
+3. Set the production branch to `main`.
+4. For a Jekyll build, use build command `jekyll build` and output directory `_site`. If Cloudflare asks for a Ruby version, select a supported version compatible with the repository's Jekyll setup.
+5. In **Settings → Builds & deployments → Branch control**, enable preview deployments for the `review` branch.
+6. Save a test article on the `review` branch and open the preview deployment URL shown by Cloudflare.
+
+**Important privacy note:** Cloudflare preview URLs are public by default. Do not put private, personal or confidential information in draft articles. Set up Cloudflare Access protection before sharing previews if you need restricted access.
+
+Cloudflare setup requires signing in to Cloudflare and granting it GitHub repository access; it cannot be completed from the GitHub file editor alone.
