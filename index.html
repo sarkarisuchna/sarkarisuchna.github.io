@@ -28,7 +28,7 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 .modal{display:none;position:fixed;inset:0;background:#08182799;z-index:9;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{background:#fff;border-radius:16px;padding:20px;max-width:390px;width:100%;box-shadow:0 20px 60px #0003}.dialog h3{margin:0 0 12px}.sharelinks{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sharelinks button{padding:11px;border:1px solid var(--line);background:#f8fafc;border-radius:10px;font-weight:700;cursor:pointer}.close{float:right;border:0;background:none;font-size:23px;cursor:pointer}
 @media(max-width:800px){.cats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-side{display:none}}
 @media(max-width:520px){.head{align-items:flex-start;flex-direction:column}.brand h1{font-size:21px}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.grid{grid-template-columns:1fr}.hero{padding:21px}.searchbar{flex-direction:column}.searchbar button{width:100%}.cats{grid-template-columns:repeat(2,1fr)}}
-</style>
+.community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.community-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.community-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#eef4ff;color:var(--blue);font-size:22px;font-weight:900}.community-card h3{margin:0 0 4px;color:var(--navy);font-size:17px}.community-card p{margin:0 0 10px;color:var(--muted);font-size:13px}.community-button{border:0;border-radius:9px;padding:9px 12px;background:#edf1f6;color:#667085;font-size:12px;font-weight:800;cursor:not-allowed}.community-section{margin-top:28px}@media(max-width:520px){.community-grid{grid-template-columns:1fr}.community-card{padding:14px}}</style>
 </head>
 <body>
 <div class="top"><div class="wrap">विश्वसनीय जानकारी • आसान भाषा • Sarkari Suchna</div></div>
@@ -64,6 +64,13 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <a class="cat" href="#latest" onclick="setCategory('बिहार अपडेट')"><span>📍</span>बिहार अपडेट</a>
 </div></section>
 <div class="notice">⚠️ <b>महत्वपूर्ण:</b> Sarkari Suchna एक सूचना पोर्टल है, सरकारी वेबसाइट नहीं। अंतिम और प्रमाणिक जानकारी के लिए संबंधित आधिकारिक नोटिस देखें।</div>
+<section class="section community-section" id="join-groups">
+<div class="section-head"><h2>हमारे WhatsApp और Telegram ग्रुप से जुड़ें</h2><p>नई सरकारी जानकारी सीधे पाएँ</p></div>
+<div class="community-grid">
+<div class="community-card"><div class="community-icon">W</div><div><h3>WhatsApp Group</h3><p>सरकारी नौकरी, रिजल्ट और योजनाओं के अपडेट पाएँ।</p><button type="button" class="community-button" disabled aria-disabled="true">Join link जल्द जोड़ा जाएगा</button></div></div>
+<div class="community-card"><div class="community-icon">➤</div><div><h3>Telegram Group</h3><p>लेटेस्ट नोटिस और महत्वपूर्ण अपडेट एक जगह पाएँ।</p><button type="button" class="community-button" disabled aria-disabled="true">Join link जल्द जोड़ा जाएगा</button></div></div>
+</div>
+</section>
 <section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">{{ public_posts.size }} प्रकाशित लेख</p></div>
 {% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}
 <div class="grid" id="articles">

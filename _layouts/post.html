@@ -94,7 +94,7 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
  .side-card{border-radius:0;border-left:0;border-right:0}
  .footer{padding:0 15px 24px}
 }
-</style>
+.community-join{margin:28px 0 8px;padding:18px;border:1px solid var(--line);border-radius:15px;background:#f8faff}.community-join h2{margin:0 0 5px;color:var(--navy);font-size:19px}.community-join>p{margin:0 0 13px;color:var(--muted);font-size:13px}.community-join-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.community-join-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.community-join-card strong{display:block;color:var(--navy);font-size:14px}.community-join-card span{display:block;color:var(--muted);font-size:12px;margin:3px 0 9px}.community-join-card button{border:0;border-radius:8px;padding:8px 10px;background:#edf1f6;color:#667085;font-size:11px;font-weight:800;cursor:not-allowed}@media(max-width:600px){.community-join{padding:14px}.community-join-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -129,6 +129,14 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 {% endif %}
 {% if page.featured_image %}<div class="featured-wrap"><img class="featured-image" src="{{ page.featured_image | relative_url }}" alt="{{ page.title | escape }}" loading="eager"></div>{% endif %}
 <div class="content" id="articleContent">{{ content }}</div>
+<section class="community-join" aria-label="हमारे सोशल ग्रुप">
+<h2>हमारे WhatsApp और Telegram ग्रुप से जुड़ें</h2>
+<p>नई सरकारी नौकरी, रिजल्ट और योजनाओं के अपडेट पाने के लिए हमारे ग्रुप से जुड़ें।</p>
+<div class="community-join-grid">
+<div class="community-join-card"><strong>WhatsApp Group</strong><span>सीधे WhatsApp पर अपडेट पाएँ।</span><button type="button" disabled aria-disabled="true">Join link जल्द जोड़ा जाएगा</button></div>
+<div class="community-join-card"><strong>Telegram Group</strong><span>सभी जरूरी अपडेट एक जगह पाएँ।</span><button type="button" disabled aria-disabled="true">Join link जल्द जोड़ा जाएगा</button></div>
+</div>
+</section>
 <div class="adsterra-slot article-ad" style="margin:24px auto;max-width:100%;overflow:hidden;text-align:center" aria-label="विज्ञापन">
 <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4a6a998975245dd4c28567a19f187ce1"></script>
 <div id="container-4a6a998975245dd4c28567a19f187ce1"></div>
