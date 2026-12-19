@@ -94,7 +94,7 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
  .side-card{border-radius:0;border-left:0;border-right:0}
  .footer{padding:0 15px 24px}
 }
-.community-join{margin:28px 0 8px;padding:18px;border:1px solid var(--line);border-radius:15px;background:#f8faff}.community-join h2{margin:0 0 5px;color:var(--navy);font-size:19px}.community-join>p{margin:0 0 13px;color:var(--muted);font-size:13px}.community-join-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.community-join-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.community-join-card strong{display:block;color:var(--navy);font-size:14px}.community-join-card span{display:block;color:var(--muted);font-size:12px;margin:3px 0 9px}.community-join-card button{border:0;border-radius:8px;padding:8px 10px;background:#edf1f6;color:#667085;font-size:11px;font-weight:800;cursor:not-allowed}@media(max-width:600px){.community-join{padding:14px}.community-join-grid{grid-template-columns:1fr}}</style>
+.community-join{margin:28px 0 8px;padding:18px;border:1px solid var(--line);border-radius:15px;background:#f8faff}.community-join h2{margin:0 0 5px;color:var(--navy);font-size:19px}.community-join>p{margin:0 0 13px;color:var(--muted);font-size:13px}.community-join-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.community-join-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.community-join-card strong{display:block;color:var(--navy);font-size:14px}.community-join-card span{display:block;color:var(--muted);font-size:12px;margin:3px 0 9px}.community-join-card button{border:0;border-radius:8px;padding:8px 10px;background:#edf1f6;color:#667085;font-size:11px;font-weight:800;cursor:not-allowed}@media(max-width:600px){.community-join{padding:14px}.community-join-grid{grid-template-columns:1fr}}.related-articles{margin:26px 0;padding:17px;border:1px solid var(--line);border-radius:15px;background:#f7f9fd}.related-articles h2{margin:0 0 12px;color:var(--navy);font-size:19px}.related-article-list{display:grid;gap:9px}.related-article-link{display:block;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--blue2)!important;text-decoration:none!important;font-weight:750;font-size:14px;line-height:1.5}.related-article-link:hover{border-color:#a9c2ff;background:#fafdff}.related-article-link small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:4px}</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -141,6 +141,17 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4a6a998975245dd4c28567a19f187ce1"></script>
 <div id="container-4a6a998975245dd4c28567a19f187ce1"></div>
 </div>
+<template id="relatedArticlesTemplate">
+<section class="related-articles" aria-label="यह भी पढ़ें">
+<h2>📖 यह भी पढ़ें</h2>
+<div class="related-article-list">
+{% assign related_posts = site.posts | where_exp: "post", "post.url != page.url and post.published != false" | slice: 0, 3 %}
+{% for related_post in related_posts %}
+<a class="related-article-link" href="{{ related_post.url | relative_url }}">{{ related_post.title | escape }}<small>{{ related_post.category | escape }}{% if related_post.summary %} · {{ related_post.summary | strip_html | truncate: 85 | escape }}{% endif %}</small></a>
+{% endfor %}
+</div>
+</section>
+</template>
 {% if page.official_source %}<div class="source"><strong>आधिकारिक स्रोत</strong><br><a href="{{ page.official_source | escape }}" rel="nofollow noopener noreferrer" target="_blank">विभाग की आधिकारिक वेबसाइट / नोटिस देखें ↗</a></div>{% endif %}
 </article></main>
 <aside class="sidebar"><div class="side-card"><h3>महत्वपूर्ण सूचना</h3><p class="side-note">आवेदन करने से पहले संबंधित विभाग की आधिकारिक अधिसूचना ध्यान से पढ़ें। पात्रता, तारीख और शुल्क में बदलाव संभव है।</p></div></aside>
@@ -153,6 +164,13 @@ function shareArticle(){const data={title:document.title,text:'Sarkari Suchna �
 const content=document.getElementById('articleContent');
 if(content){
   content.querySelectorAll('table').forEach(table=>{if(!table.parentElement.classList.contains('table-scroll')){const wrap=document.createElement('div');wrap.className='table-scroll';table.parentNode.insertBefore(wrap,table);wrap.appendChild(table);}});
+  const relatedTemplate=document.getElementById('relatedArticlesTemplate');
+  if(relatedTemplate && relatedTemplate.content.querySelector('.related-article-link')){
+    const relatedBlock=relatedTemplate.content.cloneNode(true);
+    const paragraphs=content.querySelectorAll('p');
+    if(paragraphs.length>=3){paragraphs[Math.floor(paragraphs.length/2)-1].after(relatedBlock);}
+    else{content.append(relatedBlock);}
+  }
   const paragraphs=content.querySelectorAll('p');
   if(paragraphs.length>=3){
     const middleParagraph=paragraphs[Math.floor(paragraphs.length/2)-1];
