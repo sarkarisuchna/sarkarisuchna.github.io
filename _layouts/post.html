@@ -78,7 +78,7 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 @media(max-width:900px){.shell{max-width:1000px}.layout{display:block}.sidebar{display:none}}
 @media(max-width:600px){
  body{line-height:1.72}
- .header-inner{padding:10px 14px}.brand{font-size:17px}.brand-mark{width:33px;height:33px}
+ .header-inner{padding:10px 14px}.brand{font-size:17px}.brand-mark{width:74px;height:48px;flex:0 0 74px}
  .header-actions .small-btn{padding:7px 9px;font-size:12px}
  .shell{width:100%;padding:0;margin:10px 0 24px}
  .breadcrumb{padding:0 15px;font-size:12px}
@@ -145,7 +145,7 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 <section class="related-articles" aria-label="यह भी पढ़ें">
 <h2>📖 यह भी पढ़ें</h2>
 <div class="related-article-list">
-{% assign related_posts = site.posts | where_exp: "post", "post.url != page.url and post.published != false" | slice: 0, 3 %}
+{% assign related_posts = site.posts | where_exp: "post", "post.url != page.url" | where_exp: "post", "post.published != false" | slice: 0, 3 %}
 {% for related_post in related_posts %}
 <a class="related-article-link" href="{{ related_post.url | relative_url }}">{{ related_post.title | escape }}<small>{{ related_post.category | escape }}{% if related_post.summary %} · {{ related_post.summary | strip_html | truncate: 85 | escape }}{% endif %}</small></a>
 {% endfor %}
