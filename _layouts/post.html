@@ -143,7 +143,29 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 function copyArticleLink(){const url=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert('लेख का लिंक कॉपी हो गया।')).catch(()=>window.prompt('लिंक कॉपी करें:',url));}else{window.prompt('लिंक कॉपी करें:',url);}}
 function shareArticle(){const data={title:document.title,text:'Sarkari Suchna पर यह जानकारी देखें',url:location.href};if(navigator.share){navigator.share(data).catch(()=>{});}else{copyArticleLink();}}
 const content=document.getElementById('articleContent');
-if(content){content.querySelectorAll('table').forEach(table=>{if(!table.parentElement.classList.contains('table-scroll')){const wrap=document.createElement('div');wrap.className='table-scroll';table.parentNode.insertBefore(wrap,table);wrap.appendChild(table);}});}
+if(content){
+  content.querySelectorAll('table').forEach(table=>{if(!table.parentElement.classList.contains('table-scroll')){const wrap=document.createElement('div');wrap.className='table-scroll';table.parentNode.insertBefore(wrap,table);wrap.appendChild(table);}});
+  const paragraphs=content.querySelectorAll('p');
+  if(paragraphs.length>=3){
+    const middleParagraph=paragraphs[Math.floor(paragraphs.length/2)-1];
+    const ad=document.createElement('div');
+    ad.className='adsterra-slot article-inline-ad';
+    ad.setAttribute('aria-label','विज्ञापन');
+    ad.style.cssText='width:320px;max-width:100%;min-height:50px;margin:22px auto;text-align:center;overflow:hidden';
+    const label=document.createElement('div');
+    label.textContent='विज्ञापन';
+    label.style.cssText='font-size:10px;color:#8792a2;line-height:1.4;margin-bottom:4px';
+    ad.appendChild(label);
+    const options=document.createElement('script');
+    options.text="atOptions = {'key':'be696f3e438001f6c8177d1a82575a83','format':'iframe','height':50,'width':320,'params':{}};";
+    ad.appendChild(options);
+    const adScript=document.createElement('script');
+    adScript.setAttribute('data-cfasync','false');
+    adScript.src='https://bicea.org/22/be696f3e438001f6c8177d1a82575a83';
+    ad.appendChild(adScript);
+    middleParagraph.insertAdjacentElement('afterend',ad);
+  }
+}
 window.addEventListener('scroll',()=>{const d=document.documentElement,max=d.scrollHeight-d.clientHeight,p=max>0?d.scrollTop/max*100:0;document.getElementById('progress').style.width=p+'%';},{passive:true});
 </script>
 </body></html>
