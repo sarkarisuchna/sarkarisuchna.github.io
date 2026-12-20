@@ -71,8 +71,8 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <div class="community-card"><div class="community-icon telegram" aria-label="Telegram icon"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M23.5 3.4 20 20.2c-.26 1.19-.96 1.48-1.95.92l-5.4-3.98-2.6 2.5c-.29.29-.53.53-1.08.53l.39-5.5L19.4 6.1c.42-.39-.09-.61-.65-.22L6.1 13.9.78 12.23c-1.16-.36-1.18-1.16.24-1.72L21.8 2.55c.96-.35 1.8.23 1.7.85Z"/></svg></div><div><h3>Telegram Group</h3><p>लेटेस्ट नोटिस और महत्वपूर्ण अपडेट एक जगह पाएँ।</p><button type="button" class="community-button" disabled aria-disabled="true">Join link जल्द जोड़ा जाएगा</button></div></div>
 </div>
 </section>
-<section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">{{ public_posts.size }} प्रकाशित लेख</p></div>
 {% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}
+<section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">{{ public_posts.size }} प्रकाशित लेख</p></div>
 <div class="grid" id="articles">
 {% for post in public_posts %}
 <article class="article" data-category="{{ post.category | escape }}">
