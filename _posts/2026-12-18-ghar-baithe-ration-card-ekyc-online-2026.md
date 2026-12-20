@@ -13,33 +13,7 @@ summary: >-
   करने की प्रक्रिया और समस्या आने पर क्या करें।
 seo_title: Ration Card eKYC Online 2026
 seo_description: >-
-  - Ghar Baithe Ration Card eKYC
-
-  - Bihar Ration Card eKYC Online
-
-  - Mobile Se Ration Card KYC Kaise Kare
-
-  - Mera eKYC App Download
-
-  - Aadhaar Face Authentication
-
-  - Ration Card Face eKYC
-
-  - Ration Card eKYC Status Check
-
-
-  बिहार राशन कार्ड की eKYC अब घर बैठे मोबाइल से करें। जानें Mera eKYC और Aadhaar
-  FaceRD ऐप डाउनलोड करने, आधार OTP, फेस ऑथेंटिकेशन और स्टेटस चेक करने का पूरा
-  तरीका।
-
-
-  Permalink: ghar-baithe-ration-card-ekyc-online-2026
-
-
-  Category: Ration Card
-
-
-  Tags: Ration Card, eKYC, Bihar Ration Card, Mera eKYC, Sarkari Yojana
+  बिहार राशन कार्ड की e-KYC मोबाइल से घर बैठे कैसे करें? Mera eKYC और Aadhaar FaceRD ऐप से फेस ऑथेंटिकेशन, जरूरी दस्तावेज और e-KYC स्टेटस चेक करने का तरीका जानें।
 official_source: https://sarkarisuchna.github.io/
 featured_image: /assets/uploads/file_00000000c8a8820ab19725f5155e615f.png
 published: true
