@@ -4,6 +4,11 @@ media:
     input: assets/uploads
     output: /assets/uploads
 
+  - name: audio
+    label: Article audio files
+    input: assets/audio
+    output: /assets/audio
+
 content:
   - name: articles
     label: Articles
@@ -64,6 +69,11 @@ content:
         type: image
         options:
           media: uploads
+      - name: audio_file
+        label: Article audio (MP3)
+        type: file
+        options:
+          media: audio
       - name: published
         label: Publish this article
         type: boolean
