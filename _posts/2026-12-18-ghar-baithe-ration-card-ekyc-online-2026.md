@@ -13,9 +13,12 @@ summary: >-
   करने की प्रक्रिया और समस्या आने पर क्या करें।
 seo_title: Ration Card eKYC Online 2026
 seo_description: >-
-  बिहार राशन कार्ड की e-KYC मोबाइल से घर बैठे कैसे करें? Mera eKYC और Aadhaar FaceRD ऐप से फेस ऑथेंटिकेशन, जरूरी दस्तावेज और e-KYC स्टेटस चेक करने का तरीका जानें।
+  बिहार राशन कार्ड की e-KYC मोबाइल से घर बैठे कैसे करें? Mera eKYC और Aadhaar
+  FaceRD ऐप से फेस ऑथेंटिकेशन, जरूरी दस्तावेज और e-KYC स्टेटस चेक करने का तरीका
+  जानें।
 official_source: https://sarkarisuchna.github.io/
 featured_image: /assets/uploads/file_00000000c8a8820ab19725f5155e615f.png
+audio_file: /assets/audio/Cyber Fight_&_c97910e6-61c7-434b-ad3f-5262959400ba.mp3
 published: true
 ---
 # **घर बैठे राशन कार्ड की e-KYC कैसे करें 2026? मोबाइल से चेहरे द्वारा करें सत्यापन, जानें पूरा तरीका और जरूरी ऐप**
