@@ -8,7 +8,8 @@ layout: null
   <url><loc>{{ '/contact.html' | absolute_url }}</loc></url>
   <url><loc>{{ '/privacy-policy.html' | absolute_url }}</loc></url>
   <url><loc>{{ '/disclaimer.html' | absolute_url }}</loc></url>
-  {% for post in site.posts %}
+  {% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}
+  {% for post in public_posts %}
   <url>
     <loc>{{ post.url | absolute_url }}</loc>
     <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
