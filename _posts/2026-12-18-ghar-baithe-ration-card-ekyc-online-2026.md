@@ -2,7 +2,7 @@
 title: >-
   घर बैठे राशन कार्ड की e-KYC कैसे करें 2026? मोबाइल से चेहरे द्वारा करें
   सत्यापन, जानें पूरा तरीका और जरूरी ऐप
-date: 2026-12-18
+date: 2026-12-21
 slug: ghar-baithe-ration-card-ekyc-online-2026
 category: बिहार अपडेट
 summary: >-
@@ -18,6 +18,7 @@ seo_description: >-
   जानें।
 official_source: https://sarkarisuchna.github.io/
 featured_image: /assets/uploads/file_00000000c8a8820ab19725f5155e615f.png
+audio_file: /assets/audio/बिहार राशन कार्ड फेस ई-केवाईसी के आसान हल.mp3
 published: true
 ---
 # **घर बैठे राशन कार्ड की e-KYC कैसे करें 2026? मोबाइल से चेहरे द्वारा करें सत्यापन, जानें पूरा तरीका और जरूरी ऐप**
