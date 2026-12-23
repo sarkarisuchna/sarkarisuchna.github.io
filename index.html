@@ -62,6 +62,8 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 <a class="cat" href="#latest" onclick="setCategory('सरकारी योजना')"><span>🏛️</span>सरकारी योजना</a>
 <a class="cat" href="#latest" onclick="setCategory('एडमिशन')"><span>🎓</span>एडमिशन</a>
 <a class="cat" href="#latest" onclick="setCategory('बिहार अपडेट')"><span>📍</span>बिहार अपडेट</a>
+<a class="cat" href="#latest-jobs" onclick="setCategory('लेटेस्ट जॉब')"><span>🆕</span>लेटेस्ट जॉब</a>
+<a class="cat" href="#part-time-jobs" onclick="setCategory('पार्ट टाइम जॉब')"><span>⏰</span>पार्ट टाइम जॉब</a>
 </div></section>
 <div class="notice">⚠️ <b>महत्वपूर्ण:</b> Sarkari Suchna एक सूचना पोर्टल है, सरकारी वेबसाइट नहीं। अंतिम और प्रमाणिक जानकारी के लिए संबंधित आधिकारिक नोटिस देखें।</div>
 <section class="section community-section" id="join-groups">
@@ -72,6 +74,20 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 </div>
 </section>
 {% assign public_posts = site.posts | where_exp: "post", "post.published != false" %}
+{% assign latest_job_posts = public_posts | where: "category", "लेटेस्ट जॉब" %}
+<section class="section" id="latest-jobs"><div class="section-head"><h2>🆕 Latest Job – लेटेस्ट जॉब</h2><p>{{ latest_job_posts.size }} प्रकाशित लेख</p></div>
+<div class="grid">
+{% for post in latest_job_posts limit: 6 %}
+<article class="article"><div class="meta"><span class="pill">{{ post.category | escape }}</span><span>{{ post.date | date: "%d-%m-%Y" }}</span></div><h3>{{ post.title | escape }}</h3><p>{{ post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 150 | escape }}</p><a class="more" href="{{ post.url | relative_url }}">लेख पढ़ें →</a></article>
+{% endfor %}
+</div>{% if latest_job_posts.size == 0 %}<div class="empty" style="display:block">अभी कोई लेटेस्ट जॉब अपडेट प्रकाशित नहीं है।</div>{% endif %}</section>
+{% assign part_time_posts = public_posts | where: "category", "पार्ट टाइम जॉब" %}
+<section class="section" id="part-time-jobs"><div class="section-head"><h2>⏰ Part Time Job – पार्ट टाइम जॉब</h2><p>{{ part_time_posts.size }} प्रकाशित लेख</p></div>
+<div class="grid">
+{% for post in part_time_posts limit: 6 %}
+<article class="article"><div class="meta"><span class="pill">{{ post.category | escape }}</span><span>{{ post.date | date: "%d-%m-%Y" }}</span></div><h3>{{ post.title | escape }}</h3><p>{{ post.summary | default: post.excerpt | strip_html | strip_newlines | truncate: 150 | escape }}</p><a class="more" href="{{ post.url | relative_url }}">लेख पढ़ें →</a></article>
+{% endfor %}
+</div>{% if part_time_posts.size == 0 %}<div class="empty" style="display:block">अभी कोई पार्ट टाइम जॉब अपडेट प्रकाशित नहीं है।</div>{% endif %}</section>
 <section class="section" id="latest"><div class="section-head"><h2>लेटेस्ट अपडेट</h2><p id="resultCount">{{ public_posts.size }} प्रकाशित लेख</p></div>
 <div class="grid" id="articles">
 {% for post in public_posts %}
