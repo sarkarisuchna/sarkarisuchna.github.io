@@ -11,6 +11,7 @@ seo_description: >-
   यहां देखें।
 official_source: eastchamparan.nic.in
 featured_image: /assets/uploads/file_000000005388924390328f7b0b793ce1.png
+audio_file: /assets/audio/पूर्वी_चम्पारण_शक्ति_सदन_संविदा_भर्ती_बुलेटिन.m4a
 published: true
 ---
 # Bihar Shakti Sadan Vacancy 2026: बिहार शक्ति सदन में 8 पदों पर भर्ती, 10वीं-12वीं पास के लिए भी मौका, जानें पूरी जानकारी
