@@ -76,6 +76,16 @@ content:
         type: file
         options:
           media: audio
+      - name: related_articles
+        label: Related articles (optional)
+        type: reference
+        options:
+          collection: articles
+          multiple: true
+          max: 3
+          search: "title,category,summary"
+          value: "{fields.slug}"
+          label: "{fields.title}"
       - name: published
         label: Publish this article
         type: boolean
@@ -87,3 +97,31 @@ content:
         options:
           format: markdown
           media: uploads
+          html:
+            keep:
+              - div.ss-callout
+          snippets:
+            - label: Important Notice
+              source: |
+                <div class="ss-callout ss-warning">
+                  <p><strong>⚠️ Important Notice:</strong> यहाँ जरूरी सूचना लिखें।</p>
+                </div>
+            - label: Info Box
+              source: |
+                <div class="ss-callout ss-info">
+                  <p><strong>ℹ️ जानकारी:</strong> यहाँ अतिरिक्त जानकारी लिखें।</p>
+                </div>
+            - label: Success Box
+              source: |
+                <div class="ss-callout ss-success">
+                  <p><strong>✅ सफलता:</strong> यहाँ सफलता या पुष्टि की जानकारी लिखें।</p>
+                </div>
+            - label: Insert Table
+              source: |
+                | विवरण | जानकारी |
+                |---|---|
+                | यहाँ लिखें | यहाँ लिखें |
+            - label: Article Link
+              source: |
+                [दूसरा लेख यहाँ जोड़ें](https://sarkarisuchna.github.io/)
+
