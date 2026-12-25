@@ -61,7 +61,8 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 .content tbody tr:nth-child(even) td{background:#f1f6ff}.content tbody tr:hover td{background:#e6efff}.content tr:last-child td{border-bottom:0}.content th:last-child,.content td:last-child{border-right:0}
 .content ul,.content ol{padding-left:1.45em}
 .content li{padding-left:3px;margin:8px 0}
-.content blockquote{margin:18px 0;padding:14px 17px;border-left:4px solid var(--blue);background:#f3f7ff;border-radius:0 12px 12px 0}
+.content blockquote{margin:18px 0;padding:14px 17px;border-left:4px solid var(--blue);background:#f3f7ff;border-radius:0 12px 12px 0}.selected-related{margin:24px 0;padding:15px 18px;border:1px solid #dce7f7;border-radius:13px;background:#f7f9fd}.selected-related h2{margin:0 0 8px!important;padding:0!important;border:0!important;font-size:18px!important}.selected-related ul{margin:0;padding-left:20px}.selected-related li{margin:7px 0}.selected-related a{color:#155eef;font-weight:750;text-decoration:underline}
+.content .ss-callout{margin:18px 0;padding:14px 17px;border-radius:0 12px 12px 0;border:1px solid var(--line);border-left:5px solid #2563eb;background:#eff6ff;color:#183153}.content .ss-callout p{margin:4px 0}.content .ss-warning{background:#fff7df;border-color:#f4d27a;border-left-color:#e6a700;color:#684800}.content .ss-info{background:#eaf3ff;border-color:#b9d4ff;border-left-color:#2563eb;color:#173b70}.content .ss-success{background:#eaf9f0;border-color:#b7e4c7;border-left-color:#159455;color:#14532d}
 .content pre{max-width:100%;overflow-x:auto;padding:14px;background:#f6f8fb;border-radius:10px}
 .sidebar{display:none}
 .side-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 8px 24px #102a4308}
@@ -145,6 +146,17 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.34;letter-spacing:-.65px;color
 {% endif %}
 {% if page.featured_image %}<div class="featured-wrap"><img class="featured-image" src="{{ page.featured_image | relative_url }}" alt="{{ page.title | escape }}" loading="eager"></div>{% endif %}
 <div class="content" id="articleContent">{{ content }}</div>
+{% assign selected_related = page.related_articles | default: empty %}
+{% if selected_related.size > 0 %}
+<section class="selected-related" aria-label="संबंधित लेख"><h2>📖 यह भी पढ़ें</h2><ul>
+{% for related_slug in selected_related %}
+{% assign related_post = site.posts | where: "slug", related_slug | first %}
+{% if related_post and related_post.published != false and related_post.url != page.url %}
+<li><a href="{{ related_post.url | relative_url }}">{{ related_post.title | escape }}</a></li>
+{% endif %}
+{% endfor %}
+</ul></section>
+{% endif %}
 <section class="community-join" aria-label="हमारे सोशल ग्रुप">
 <h2>हमारे WhatsApp और Telegram ग्रुप से जुड़ें</h2>
 <p>नई सरकारी नौकरी, रिजल्ट और योजनाओं के अपडेट पाने के लिए हमारे ग्रुप से जुड़ें।</p>
