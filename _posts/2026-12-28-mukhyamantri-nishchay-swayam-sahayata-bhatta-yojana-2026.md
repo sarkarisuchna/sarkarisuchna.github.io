@@ -17,6 +17,7 @@ seo_description: >-
   युवाओं को ₹1000 प्रतिमाह 2 साल तक मिलेंगे। 12वीं और ग्रेजुएट युवाओं की
   पात्रता, दस्तावेज, आवेदन प्रक्रिया और DRCC की पूरी जानकारी पढ़ें।
 official_source: https://7nishchay-yuvaupmission.bihar.gov.in/
+featured_image: /assets/uploads/file_0000000081c892a7a99c70bb5306454e.png
 audio_file: /assets/audio/स्वयं_सहायता_भत्ता__ऑनलाइन_से_प्रशिक्षण_तक.m4a
 related_articles:
   - bihar-sarkari-naukri-2026-27
