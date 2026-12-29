@@ -23,7 +23,7 @@ related_articles:
   - bihar-sarkari-naukri-2026-27
   - bihar-shakti-sadan-vacancy-2026
   - bihar-board-12th-practical-admit-card-2027
-published: false
+published: true
 ---
 # मुख्यमंत्री निश्चय स्वयं सहायता भत्ता योजना 2026: युवाओं को हर महीने ₹1000, पात्रता और आवेदन प्रक्रिया
 
