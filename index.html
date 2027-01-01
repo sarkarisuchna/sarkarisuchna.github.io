@@ -46,12 +46,12 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 .hero-fireworks .spark-a{right:8%;top:13%}
 .hero-fireworks .spark-b{right:32%;top:56%;width:66px;height:66px;animation-delay:1.9s;background:repeating-conic-gradient(rgba(255,255,255,0) 0deg 10deg,#b9dcff 11deg 12deg,rgba(255,255,255,0) 13deg 30deg)}
 .hero-fireworks .spark-c{right:3%;bottom:7%;width:56px;height:56px;animation-delay:3.7s;background:repeating-conic-gradient(rgba(255,255,255,0) 0deg 10deg,#ffd5a0 11deg 12deg,rgba(255,255,255,0) 13deg 30deg)}
-.hero-fireworks .celebration-label{position:absolute;right:5%;top:39%;width:min(39%,390px);text-align:center;font-size:clamp(20px,2.5vw,34px);line-height:1.25;letter-spacing:.2px;font-weight:950;color:#fff;background:linear-gradient(90deg,#fff36b 0%,#ff9de2 24%,#9fffe0 48%,#ffd08a 72%,#ffffff 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px #001b4d);opacity:0;animation:refined-label 5.8s ease-in-out infinite,color-wishes 4s linear infinite}.hero-fireworks .celebration-label:after{content:'आप सभी को नववर्ष की हार्दिक शुभकामनाएँ';display:block;margin-top:8px;font-size:clamp(10px,1.05vw,14px);letter-spacing:.2px;line-height:1.5;font-weight:750;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 7px #001b4d}
+.celebration-label{position:relative;display:block;width:fit-content;max-width:100%;margin:0 0 13px;text-align:left;font-size:clamp(25px,3.5vw,43px);line-height:1.18;letter-spacing:.3px;font-weight:950;background:linear-gradient(90deg,#fff36b 0%,#ff9de2 24%,#9fffe0 48%,#ffd08a 72%,#ffffff 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px #001b4d);animation:color-wishes 4s linear infinite}.celebration-label:after{content:'आप सभी को नववर्ष की हार्दिक शुभकामनाएँ';display:block;margin-top:5px;font-size:clamp(14px,1.55vw,19px);letter-spacing:.1px;line-height:1.45;font-weight:800;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 7px #001b4d}
 @keyframes refined-burst{0%,8%{opacity:0;transform:scale(.18) rotate(-18deg)}16%{opacity:.95;transform:scale(1) rotate(0)}28%{opacity:.8;transform:scale(1.16) rotate(10deg)}43%,100%{opacity:0;transform:scale(1.35) rotate(18deg)}}
 @keyframes refined-label{0%,12%,48%,100%{opacity:0;transform:translateY(5px)}20%,38%{opacity:1;transform:translateY(0)}}\n@keyframes color-wishes{to{background-position:220% center}}
 .hero>*:not(.hero-fireworks){position:relative;z-index:2}
-@media(max-width:800px){.hero-fireworks .spark-a{right:2%;top:8%}.hero-fireworks .spark-b{right:4%;top:54%}.hero-fireworks .spark-c{right:2%;bottom:4%}.hero-fireworks .celebration-label{right:3%;top:36%;width:45%;font-size:clamp(17px,4.5vw,25px);letter-spacing:0}}
-@media(prefers-reduced-motion:reduce){.hero-fireworks .spark,.hero-fireworks .celebration-label{animation:none;opacity:.5}}
+@media(max-width:800px){.hero-fireworks .spark-a{right:2%;top:8%}.hero-fireworks .spark-b{right:4%;top:54%}.hero-fireworks .spark-c{right:2%;bottom:4%}.celebration-label{font-size:clamp(24px,6vw,34px);margin-bottom:12px}.celebration-label:after{font-size:clamp(13px,3.4vw,17px)}}
+@media(prefers-reduced-motion:reduce){.hero-fireworks .spark{animation:none;opacity:.5}.celebration-label{animation:none}}
 .hero>*:not(.hero-fireworks){position:relative;z-index:2}
 @media(max-width:800px){.hero-fireworks .fw-two{right:5%;top:45%}.hero-fireworks .fw-three{right:7%;top:75%}.hero-fireworks .rocket{left:78%}}
 @media(prefers-reduced-motion:reduce){.hero-fireworks .firework,.hero-fireworks .rocket{animation:none;opacity:.8}}
@@ -66,8 +66,8 @@ footer{margin-top:35px;background:#0b1f33;color:#dce7f5;padding:28px 0 18px}foot
 </div></header>
 <main class="wrap">
 <section class="hero">
-<div class="hero-fireworks" aria-hidden="true"><span class="spark spark-a"></span><span class="spark spark-b"></span><span class="spark spark-c"></span><span class="celebration-label">HAPPY NEW YEAR&nbsp; • &nbsp;2027</span></div>
-<div><span class="hero-tag">आपकी जानकारी, आपका अधिकार</span><h2>सरकारी अपडेट अब<br>आसान भाषा में</h2><p>सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, योजनाएँ और शिक्षा से जुड़ी जानकारी एक जगह पढ़ें।</p>
+<div class="hero-fireworks" aria-hidden="true"><span class="spark spark-a"></span><span class="spark spark-b"></span><span class="spark spark-c"></span></div>
+<div><div class="celebration-label">HAPPY NEW YEAR&nbsp; • &nbsp;2027</div><span class="hero-tag">आपकी जानकारी, आपका अधिकार</span><h2>सरकारी अपडेट अब<br>आसान भाषा में</h2><p>सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, योजनाएँ और शिक्षा से जुड़ी जानकारी एक जगह पढ़ें।</p>
 <div class="searchbar"><input id="search" type="search" placeholder="नौकरी, रिजल्ट या योजना खोजें..." aria-label="खोजें"><button onclick="filterArticles()">खोजें</button></div></div>
 <div class="hero-side"><b>ज़रूरी सूचना</b><span>किसी भी आवेदन या भुगतान से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी अवश्य जाँचें।</span></div>
 </section>
